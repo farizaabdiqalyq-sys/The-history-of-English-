@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Culture Corner 1: The History of English — Interactive Worksheet</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf8f5;
+            color: #1e293b;
+        }
+        .font-serif-academic {
+            font-family: 'Merriweather', serif;
+        }
+        .draggable-item {
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+        }
+        .draggable-item.dragging {
+            opacity: 0.5;
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Sticky Header with Progress & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="bg-red-800 text-white text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
+                        Culture Corner 1
+                    </span>
+                    <h1 class="font-serif-academic text-lg sm:text-xl font-bold text-slate-900">
+                        The History of English
+                    </h1>
+                </div>
+                
+                <!-- Overall Score & Progress -->
+                <div class="flex items-center gap-3">
+                    <div class="text-xs font-medium text-slate-600">
+                        Score: <span id="total-score-badge" class="font-bold text-red-800">0 / 31</span>
+                    </div>
+                    <div class="w-32 sm:w-40 bg-stone-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="global-progress-bar" class="bg-red-800 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <button onclick="resetAllTasks()" title="Reset all answers" class="text-xs text-slate-500 hover:text-red-800 flex items-center gap-1 px-2 py-1 rounded hover:bg-stone-100 transition">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        <span class="hidden sm:inline">Reset All</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Section Navigation -->
+            <nav class="flex items-center gap-1 sm:gap-2 mt-2.5 pt-2 border-t border-stone-100 overflow-x-auto text-xs font-medium">
+                <a href="#task-1" class="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-red-50 hover:text-red-800 text-slate-700 whitespace-nowrap transition">1. Order of Events</a>
+                <a href="#task-2" class="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-red-50 hover:text-red-800 text-slate-700 whitespace-nowrap transition">2. Historical Dates</a>
+                <a href="#task-3" class="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-red-50 hover:text-red-800 text-slate-700 whitespace-nowrap transition">3. Lecture Quiz</a>
+                <a href="#task-4" class="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-red-50 hover:text-red-800 text-slate-700 whitespace-nowrap transition">4. British Accents</a>
+                <a href="#task-5" class="px-2.5 py-1 rounded-md bg-stone-100 hover:bg-red-50 hover:text-red-800 text-slate-700 whitespace-nowrap transition">5. Pair Discussion</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium">
+        <i data-lucide="check-circle-2" class="w-5 h-5 text-amber-400"></i>
+        <span id="toast-message">Notification</span>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 sm:px-6 py-8 space-y-10">
+
+        <!-- Intro Banner -->
+        <section class="bg-gradient-to-br from-slate-900 via-slate-800 to-red-950 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl">
+                <p class="text-amber-400 text-xs font-semibold uppercase tracking-widest mb-2">Interactive Digital Worksheet</p>
+                <h2 class="font-serif-academic text-2xl sm:text-3xl font-bold mb-3">The History of English</h2>
+                <p class="text-stone-300 text-sm sm:text-base leading-relaxed">
+                    Complete all 5 interactive tasks based on <em>Culture Corner 1</em>. Drag and drop events into chronological order, match historical dates, test your comprehension, identify regional accents, and prepare notes for pair discussion.
+                </p>
+            </div>
+            <div class="hidden md:flex absolute right-8 top-1/2 -translate-y-1/2 opacity-15 pointer-events-none">
+                <i data-lucide="book-open" class="w-40 h-40"></i>
+            </div>
+        </section>
+
+        <!-- ==================== TASK 1 ==================== -->
+        <section id="task-1" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs font-bold text-red-800 uppercase tracking-wider">Exercise 1 • Chronology</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-0.5">1. Try to put these events in order.</h3>
+                    <p class="text-sm text-slate-500 mt-1">Arrange the historical events in chronological order from earliest (1) to latest (7). Drag the cards or use the arrow buttons.</p>
+                </div>
+                <span id="score-task-1" class="self-start sm:self-center text-xs font-semibold px-3 py-1.5 rounded-full bg-stone-100 text-slate-700">
+                    Score: 0 / 7
+                </span>
+            </div>
+
+            <!-- Sortable List -->
+            <div id="sortable-list" class="space-y-2.5 my-6">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button onclick="checkTask1()" class="bg-red-800 hover:bg-red-900 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    Check Order
+                </button>
+                <button onclick="resetTask1()" class="bg-stone-100 hover:bg-stone-200 text-slate-700 font-medium text-sm px-4 py-2.5 rounded-xl transition">
+                    Reset
+                </button>
+                <span id="feedback-task-1" class="text-sm font-medium ml-auto"></span>
+            </div>
+        </section>
+
+        <!-- ==================== TASK 2 ==================== -->
+        <section id="task-2" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs font-bold text-red-800 uppercase tracking-wider">Exercise 2 • Historical Dates</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-0.5">2. Listen to the lecture and check your answers. Write down the dates.</h3>
+                    <p class="text-sm text-slate-500 mt-1">Select the correct date or century for each historical event. <span class="italic text-slate-400">Example: Germanic invasions — around 449 AD.</span></p>
+                </div>
+                <span id="score-task-2" class="self-start sm:self-center text-xs font-semibold px-3 py-1.5 rounded-full bg-stone-100 text-slate-700">
+                    Score: 0 / 7
+                </span>
+            </div>
+
+            <div id="dates-container" class="divide-y divide-stone-100 my-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-4">
+                <button onclick="checkTask2()" class="bg-red-800 hover:bg-red-900 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    Check Dates
+                </button>
+                <button onclick="resetTask2()" class="bg-stone-100 hover:bg-stone-200 text-slate-700 font-medium text-sm px-4 py-2.5 rounded-xl transition">
+                    Clear
+                </button>
+                <span id="feedback-task-2" class="text-sm font-medium ml-auto"></span>
+            </div>
+        </section>
+
+        <!-- ==================== TASK 3 ==================== -->
+        <section id="task-3" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs font-bold text-red-800 uppercase tracking-wider">Exercise 3 • Listening Comprehension Quiz</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-0.5">3. Listen again and choose the best answer.</h3>
+                    <p class="text-sm text-slate-500 mt-1">Choose the best answer (a, b, or c) for each of the 9 questions about the history of English.</p>
+                </div>
+                <span id="score-task-3" class="self-start sm:self-center text-xs font-semibold px-3 py-1.5 rounded-full bg-stone-100 text-slate-700">
+                    Score: 0 / 9
+                </span>
+            </div>
+
+            <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 gap-5 my-6">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+                <button onclick="checkTask3()" class="bg-red-800 hover:bg-red-900 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    Check Answers
+                </button>
+                <button onclick="resetTask3()" class="bg-stone-100 hover:bg-stone-200 text-slate-700 font-medium text-sm px-4 py-2.5 rounded-xl transition">
+                    Reset Quiz
+                </button>
+                <span id="feedback-task-3" class="text-sm font-medium ml-auto"></span>
+            </div>
+        </section>
+
+        <!-- ==================== TASK 4 ==================== -->
+        <section id="task-4" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs font-bold text-red-800 uppercase tracking-wider">Exercise 4 • Regional Accents</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-0.5">4. Listen to eight people talking. Try to identify their accents.</h3>
+                    <p class="text-sm text-slate-500 mt-1">Read the speaker quotes, click <strong>Listen (TTS)</strong> to hear them, or toggle <strong>Show Clues</strong> for phonetic and vocabulary hints.</p>
+                </div>
+                <span id="score-task-4" class="self-start sm:self-center text-xs font-semibold px-3 py-1.5 rounded-full bg-stone-100 text-slate-700">
+                    Score: 0 / 8
+                </span>
+            </div>
+
+            <!-- Accents Word Bank -->
+            <div class="bg-stone-50 border border-stone-200/80 rounded-xl p-3.5 mb-6">
+                <span class="text-xs font-bold text-slate-500 uppercase block mb-2">Accents Word Bank:</span>
+                <div class="flex flex-wrap gap-2" id="accents-bank">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div id="accents-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                <!-- Populated by JS -->
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-4">
+                <button onclick="checkTask4()" class="bg-red-800 hover:bg-red-900 text-white font-medium text-sm px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                    Check Accents
+                </button>
+                <button onclick="resetTask4()" class="bg-stone-100 hover:bg-stone-200 text-slate-700 font-medium text-sm px-4 py-2.5 rounded-xl transition">
+                    Clear
+                </button>
+                <span id="feedback-task-4" class="text-sm font-medium ml-auto"></span>
+            </div>
+        </section>
+
+        <!-- ==================== TASK 5 ==================== -->
+        <section id="task-5" class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 sm:p-8 scroll-mt-28">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                    <span class="text-xs font-bold text-red-800 uppercase tracking-wider">Exercise 5 • Pair Work & Class Discussion</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-0.5">5. Work in pairs. Answer these questions. Discuss your answers with the class.</h3>
+                    <p class="text-sm text-slate-500 mt-1">Write down your ideas below and click <strong>Copy Answers to Clipboard</strong> to share them with your partner or teacher.</p>
+                </div>
+                <button onclick="copyDiscussionNotes()" class="self-start sm:self-center bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-medium text-xs px-3.5 py-2 rounded-xl transition flex items-center gap-1.5">
+                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                    Copy Answers to Clipboard
+                </button>
+            </div>
+
+            <div class="space-y-5 mt-5">
+                <!-- Question 1 -->
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200/80">
+                    <label for="q5-1" class="block font-semibold text-slate-800 text-sm mb-1">
+                        1. How has your language changed in the last few years?
+                    </label>
+                    <p class="text-xs text-slate-500 mb-2.5">
+                        <strong>Starter prompts:</strong> Loanwords from technology & social media, youth slang, abbreviations, new expressions...
+                    </p>
+                    <textarea id="q5-1" rows="3" placeholder="Write your ideas here..." class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-800 focus:border-red-800 transition"></textarea>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200/80">
+                    <label for="q5-2" class="block font-semibold text-slate-800 text-sm mb-1">
+                        2. What differences are there between the dialects of different cities and regions?
+                    </label>
+                    <p class="text-xs text-slate-500 mb-2.5">
+                        <strong>Starter prompts:</strong> Regional accents and pronunciation, local words for everyday objects, speed of speech, intonation...
+                    </p>
+                    <textarea id="q5-2" rows="3" placeholder="Write your ideas here..." class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-800 focus:border-red-800 transition"></textarea>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="bg-stone-50 rounded-xl p-4 border border-stone-200/80">
+                    <label for="q5-3" class="block font-semibold text-slate-800 text-sm mb-1">
+                        3. How do you think your language will change in the future?
+                    </label>
+                    <p class="text-xs text-slate-500 mb-2.5">
+                        <strong>Starter prompts:</strong> Influence of AI and global communication, simpler grammar, digital emojis/symbols, fewer regional dialects...
+                    </p>
+                    <textarea id="q5-3" rows="3" placeholder="Write your ideas here..." class="w-full rounded-lg border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-800 focus:border-red-800 transition"></textarea>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 py-6 mt-12">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+            <p>Culture Corner 1: The History of English • Interactive Digital Worksheet</p>
+            <p>Click "Check" in any exercise to review your score and explanations.</p>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // ==================== WORKSHEET DATA ====================
+
+        // Data for Tasks 1 & 2 (in chronological order)
+        const historicalEvents = [
+            {
+                id: 'd',
+                letter: 'd',
+                text: 'Germanic invasions of Roman Britain.',
+                correctDate: 'around 449 AD',
+                order: 1
+            },
+            {
+                id: 'g',
+                letter: 'g',
+                text: 'St Augustine introduces Christianity.',
+                correctDate: '597 AD (late 6th century)',
+                order: 2
+            },
+            {
+                id: 'e',
+                letter: 'e',
+                text: 'Viking raids and Danish invasions.',
+                correctDate: '8th–11th centuries (from 793 AD)',
+                order: 3
+            },
+            {
+                id: 'b',
+                letter: 'b',
+                text: 'Norman invasion of England.',
+                correctDate: '1066',
+                order: 4
+            },
+            {
+                id: 'f',
+                letter: 'f',
+                text: 'English is used at court again.',
+                correctDate: '14th–15th centuries (1362 / 15th century)',
+                order: 5
+            },
+            {
+                id: 'a',
+                letter: 'a',
+                text: 'Caxton introduces the printing press.',
+                correctDate: '1476',
+                order: 6
+            },
+            {
+                id: 'c',
+                letter: 'c',
+                text: "Samuel Johnson's dictionary.",
+                correctDate: '1755',
+                order: 7
+            }
+        ];
+
+        // Shuffled date options for Task 2 dropdowns
+        const dateOptions = [
+            '1066',
+            '1755',
+            'around 449 AD',
+            '1476',
+            '597 AD (late 6th century)',
+            '14th–15th centuries (1362 / 15th century)',
+            '8th–11th centuries (from 793 AD)'
+        ];
+
+        // Data for Task 3 (9 Multiple Choice Questions)
+        const quizQuestions = [
+            {
+                num: 1,
+                question: 'Why are there so few Celtic words in English?',
+                options: [
+                    { key: 'a', text: 'the Saxon invasion took a long time' },
+                    { key: 'b', text: 'the Celts and Saxons did not mix' },
+                    { key: 'c', text: 'the two languages were too similar' }
+                ],
+                correct: 'b',
+                explanation: 'The Celts were driven into Wales, Scotland, and Cornwall, so they rarely mixed with the Anglo-Saxon settlers.'
+            },
+            {
+                num: 2,
+                question: 'What impact did Christianity have on English?',
+                options: [
+                    { key: 'a', text: 'it changed the grammar' },
+                    { key: 'b', text: 'it introduced new words' },
+                    { key: 'c', text: 'it influenced pronunciation' }
+                ],
+                correct: 'b',
+                explanation: 'Christian missionaries brought Latin religious and scholarly vocabulary (e.g., altar, angel, candle, school) into Old English.'
+            },
+            {
+                num: 3,
+                question: 'Why is it difficult to understand old Anglo-Saxon?',
+                options: [
+                    { key: 'a', text: 'most of the words were different' },
+                    { key: 'b', text: 'the spelling was different' },
+                    { key: 'c', text: 'the grammar was unusual' }
+                ],
+                correct: 'a',
+                explanation: 'Around 85% of Old English (Anglo-Saxon) vocabulary is no longer used in modern English.'
+            },
+            {
+                num: 4,
+                question: 'Why did the Danish invasions influence English grammar?',
+                options: [
+                    { key: 'a', text: 'Danish grammar was different from Anglo-Saxon' },
+                    { key: 'b', text: 'the two languages were similar so they mixed and simplified' },
+                    { key: 'c', text: 'new Danish endings appeared on some words' }
+                ],
+                correct: 'b',
+                explanation: 'Old English and Old Norse shared similar root words but had different word endings, so speakers dropped the endings to communicate.'
+            },
+            {
+                num: 5,
+                question: 'What happened after the Norman Conquest?',
+                options: [
+                    { key: 'a', text: 'English disappeared for a long time' },
+                    { key: 'b', text: 'French became the most important language' },
+                    { key: 'c', text: 'English was the language of culture' }
+                ],
+                correct: 'b',
+                explanation: 'Norman French became the language of the royal court, government, law, and nobility for over two centuries.'
+            },
+            {
+                num: 6,
+                question: 'Why did English become the official language again in the 15th century?',
+                options: [
+                    { key: 'a', text: 'because of great writers like Chaucer' },
+                    { key: 'b', text: 'because of the printing press' },
+                    { key: 'c', text: 'because it was used by the ruling classes' }
+                ],
+                correct: 'c',
+                explanation: 'Following the Hundred Years’ War with France, the English ruling classes adopted English as their primary language.'
+            },
+            {
+                num: 7,
+                question: 'What changed in the 16th and 17th centuries?',
+                options: [
+                    { key: 'a', text: 'English pronunciation' },
+                    { key: 'b', text: 'English grammar' },
+                    { key: 'c', text: 'English vocabulary' }
+                ],
+                correct: 'c',
+                explanation: 'The Renaissance and global exploration brought thousands of new words from Latin, Greek, Italian, and Spanish into English.'
+            },
+            {
+                num: 8,
+                question: 'In which way is English different from other European languages?',
+                options: [
+                    { key: 'a', text: 'it was standardised a lot later' },
+                    { key: 'b', text: 'it has a lot of scientific words' },
+                    { key: 'c', text: 'it does not have an official academy' }
+                ],
+                correct: 'c',
+                explanation: 'Unlike French (Académie française) or Spanish (Real Academia Española), English has no official academy regulating the language.'
+            },
+            {
+                num: 9,
+                question: 'What has been the most important influence on English in the last few years?',
+                options: [
+                    { key: 'a', text: 'the old empire (e.g. India/Australia)' },
+                    { key: 'b', text: 'the United States' },
+                    { key: 'c', text: 'Europe (e.g. France)' }
+                ],
+                correct: 'b',
+                explanation: 'American English has had the strongest global influence through cinema, television, music, technology, and the internet.'
+            }
+        ];
+
+        // Data for Task 4 (8 Regional Accents)
+        const accentOptions = [
+            'Standard English',
+            'Scottish',
+            'Welsh',
+            'Irish',
+            'London (cockney)',
+            'Manchester',
+            'Birmingham',
+            'West Country (SW England)'
+        ];
+
+        const speakersData = [
+            {
+                id: 1,
+                quote: '"Aye, it’s a wee bit chilly tonight, but the view over the loch is braw!"',
+                clue: 'Strongly rolled "r" sounds, "ch" pronounced like in "loch", and typical vocabulary like "aye" (yes), "wee" (small), and "braw" (fine/great).',
+                correctAccent: 'Scottish',
+                lang: 'en-GB'
+            },
+            {
+                id: 2,
+                quote: '"Alright me old china? Let’s go up the apples and pears and get a cuppa tea."',
+                clue: 'Cockney rhyming slang ("apples and pears" = stairs, "china plate" = mate), glottal stops (dropping "t" in "get"), and "th" fronted to "f/v".',
+                correctAccent: 'London (cockney)',
+                lang: 'en-GB'
+            },
+            {
+                id: 3,
+                quote: '"Good afternoon. One would certainly hope the weather remains pleasant for the garden party."',
+                clue: 'Received Pronunciation (BBC English): crisp consonants, non-rhotic "r", and neutral vowel sounds without regional slang.',
+                correctAccent: 'Standard English',
+                lang: 'en-GB'
+            },
+            {
+                id: 4,
+                quote: '"Top o’ the mornin’ to ya! Sure, it’s a grand day for a stroll along the river Liffey."',
+                clue: 'Soft, musical cadence, clear rhotic "r" after vowels, and dental "th" sounds pronounced closer to "t" or "d".',
+                correctAccent: 'Irish',
+                lang: 'en-IE'
+            },
+            {
+                id: 5,
+                quote: '"Oh, tidy! We’re going down the valley later, isn’t it? Lovely boyo!"',
+                clue: 'Melodic, sing-song rising intonation at the end of sentences and characteristic expressions like "tidy" (great) and "boyo".',
+                correctAccent: 'Welsh',
+                lang: 'en-GB'
+            },
+            {
+                id: 6,
+                quote: '"Alright our kid? Proper buzzing for the gig tonight, mad for it!"',
+                clue: 'Northern English short flat vowels ("bus" rhymes with "push"), nasal tone, and friendly greeting "our kid".',
+                correctAccent: 'Manchester',
+                lang: 'en-GB'
+            },
+            {
+                id: 7,
+                quote: '"Ooh arr, my lover! Where be you going with that tractor down in Somerset?"',
+                clue: 'Strong rhotic "r" (pirate-like cadence), voiced initial consonants ("s" sounds like "z"), and traditional phrase "ooh arr / my lover".',
+                correctAccent: 'West Country (SW England)',
+                lang: 'en-GB'
+            },
+            {
+                id: 8,
+                quote: '"Yow alright, bab? That new café by the Bullring is bostin, isn’t it?"',
+                clue: 'Brummie accent: distinctive downward intonation, "you" pronounced as "yow", and local words like "bab" (dear) and "bostin" (brilliant).',
+                correctAccent: 'Birmingham',
+                lang: 'en-GB'
+            }
+        ];
+
+        // Task Scores State
+        let scores = {
+            task1: 0,
+            task2: 0,
+            task3: 0,
+            task4: 0
+        };
+
+        // ==================== INITIALIZATION ====================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initTask1();
+            initTask2();
+            initTask3();
+            initTask4();
+            lucide.createIcons();
+            updateGlobalProgress();
+        });
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function updateGlobalProgress() {
+            const total = scores.task1 + scores.task2 + scores.task3 + scores.task4;
+            const maxTotal = 7 + 7 + 9 + 8; // 31 points
+            const percentage = Math.round((total / maxTotal) * 100);
+
+            document.getElementById('total-score-badge').textContent = `${total} / ${maxTotal}`;
+            document.getElementById('global-progress-bar').style.width = `${percentage}%`;
+        }
+
+        // ==================== TASK 1 LOGIC (SORTING) ====================
+
+        let currentOrderList = [];
+
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            const isAlreadySorted = arr.every((item, idx) => item.order === idx + 1);
+            if (isAlreadySorted) return shuffleArray(array);
+            return arr;
+        }
+
+        function initTask1() {
+            currentOrderList = shuffleArray(historicalEvents);
+            renderTask1List();
+        }
+
+        function renderTask1List(validationResults = null) {
+            const container = document.getElementById('sortable-list');
+            container.innerHTML = '';
+
+            currentOrderList.forEach((item, index) => {
+                let statusClasses = 'border-stone-200 bg-white hover:border-red-300';
+                let badgeHtml = '';
+
+                if (validationResults) {
+                    if (validationResults[index]) {
+                        statusClasses = 'border-emerald-500 bg-emerald-50/70';
+                        badgeHtml = `<span class="text-xs font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-md ml-2">Correct (#${item.order})</span>`;
+                    } else {
+                        statusClasses = 'border-rose-400 bg-rose-50/70';
+                        badgeHtml = `<span class="text-xs font-bold text-rose-800 bg-rose-100 px-2 py-0.5 rounded-md ml-2">Wrong position</span>`;
+                    }
+                }
+
+                const el = document.createElement('div');
+                el.className = `draggable-item flex items-center justify-between gap-3 p-3.5 rounded-xl border ${statusClasses} cursor-grab active:cursor-grabbing select-none`;
+                el.draggable = true;
+                el.dataset.index = index;
+
+                el.innerHTML = `
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="flex-shrink-0 w-7 h-7 rounded-lg bg-stone-100 text-slate-600 font-bold text-xs flex items-center justify-center">
+                            ${index + 1}
+                        </span>
+                        <span class="flex-shrink-0 w-6 h-6 rounded-full bg-red-50 text-red-800 font-bold text-xs flex items-center justify-center uppercase">
+                            ${item.letter}
+                        </span>
+                        <span class="text-sm sm:text-base font-medium text-slate-800 truncate sm:whitespace-normal">
+                            ${item.text}
+                        </span>
+                        ${badgeHtml}
+                    </div>
+                    <div class="flex items-center gap-1 flex-shrink-0">
+                        <button type="button" onclick="moveItem(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-500 hover:bg-stone-100 hover:text-red-800 disabled:opacity-30 disabled:pointer-events-none transition" title="Move up">
+                            <i data-lucide="chevron-up" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="moveItem(${index}, 1)" ${index === currentOrderList.length - 1 ? 'disabled' : ''} class="p-1.5 rounded-lg text-slate-500 hover:bg-stone-100 hover:text-red-800 disabled:opacity-30 disabled:pointer-events-none transition" title="Move down">
+                            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                        </button>
+                        <div class="p-1.5 text-slate-400 hidden sm:block" title="Drag to reorder">
+                            <i data-lucide="grip-vertical" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                `;
+
+                el.addEventListener('dragstart', handleDragStart);
+                el.addEventListener('dragover', handleDragOver);
+                el.addEventListener('drop', handleDrop);
+                el.addEventListener('dragend', handleDragEnd);
+
+                container.appendChild(el);
+            });
+
+            lucide.createIcons();
+        }
+
+        let dragStartIndex = null;
+
+        function handleDragStart(e) {
+            dragStartIndex = Number(this.dataset.index);
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+        }
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.dataTransfer.dropEffect = 'move';
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            const dragEndIndex = Number(this.dataset.index);
+            if (dragStartIndex !== null && dragStartIndex !== dragEndIndex) {
+                const movedItem = currentOrderList.splice(dragStartIndex, 1)[0];
+                currentOrderList.splice(dragEndIndex, 0, movedItem);
+                renderTask1List();
+            }
+        }
+
+        function handleDragEnd() {
+            this.classList.remove('dragging');
+            dragStartIndex = null;
+        }
+
+        function moveItem(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= currentOrderList.length) return;
+            const temp = currentOrderList[index];
+            currentOrderList[index] = currentOrderList[newIndex];
+            currentOrderList[newIndex] = temp;
+            renderTask1List();
+        }
+
+        function checkTask1() {
+            let correctCount = 0;
+            const results = currentOrderList.map((item, idx) => {
+                const isCorrect = item.order === idx + 1;
+                if (isCorrect) correctCount++;
+                return isCorrect;
+            });
+
+            renderTask1List(results);
+            scores.task1 = correctCount;
+            document.getElementById('score-task-1').textContent = `Score: ${correctCount} / 7`;
+            
+            const feedback = document.getElementById('feedback-task-1');
+            if (correctCount === 7) {
+                feedback.textContent = 'Excellent! All historical events are in the correct chronological order.';
+                feedback.className = 'text-sm font-semibold text-emerald-700 ml-auto';
+            } else {
+                feedback.textContent = `${correctCount} out of 7 in the right position. Adjust the highlighted items and try again.`;
+                feedback.className = 'text-sm font-medium text-amber-700 ml-auto';
+            }
+            updateGlobalProgress();
+        }
+
+        function resetTask1() {
+            scores.task1 = 0;
+            document.getElementById('score-task-1').textContent = 'Score: 0 / 7';
+            document.getElementById('feedback-task-1').textContent = '';
+            initTask1();
+            updateGlobalProgress();
+        }
+
+        // ==================== TASK 2 LOGIC (DATES) ====================
+
+        function initTask2() {
+            const container = document.getElementById('dates-container');
+            container.innerHTML = '';
+
+            // Display in alphabetical order (a - g) matching the textbook
+            const alphabeticalEvents = [...historicalEvents].sort((a, b) => a.letter.localeCompare(b.letter));
+
+            alphabeticalEvents.forEach(ev => {
+                const isExample = ev.id === 'd';
+                const row = document.createElement('div');
+                row.className = 'py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                row.id = `date-row-${ev.id}`;
+
+                const optionsHtml = dateOptions.map(opt => {
+                    const selected = isExample && opt === ev.correctDate ? 'selected' : '';
+                    return `<option value="${opt}" ${selected}>${opt}</option>`;
+                }).join('');
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-6 h-6 rounded-full bg-stone-100 text-slate-700 font-bold text-xs flex items-center justify-center uppercase flex-shrink-0">
+                            ${ev.letter}
+                        </span>
+                        <span class="text-sm sm:text-base text-slate-800 font-medium">
+                            ${ev.text}
+                            ${isExample ? '<span class="ml-2 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Example</span>' : ''}
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 sm:w-72">
+                        <select id="select-date-${ev.id}" ${isExample ? 'disabled' : ''} class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-800 disabled:bg-stone-100 disabled:text-slate-600 transition">
+                            <option value="">-- Select date / period --</option>
+                            ${optionsHtml}
+                        </select>
+                        <span id="icon-date-${ev.id}" class="w-5 h-5 flex-shrink-0"></span>
+                    </div>
+                `;
+                container.appendChild(row);
+            });
+        }
+
+        function checkTask2() {
+            let correctCount = 0;
+
+            historicalEvents.forEach(ev => {
+                const selectEl = document.getElementById(`select-date-${ev.id}`);
+                const iconEl = document.getElementById(`icon-date-${ev.id}`);
+                const val = selectEl.value;
+
+                if (val === ev.correctDate) {
+                    correctCount++;
+                    selectEl.classList.remove('border-stone-300', 'border-rose-400', 'bg-rose-50');
+                    selectEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                    iconEl.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>`;
+                } else {
+                    selectEl.classList.remove('border-stone-300', 'border-emerald-500', 'bg-emerald-50');
+                    selectEl.classList.add('border-rose-400', 'bg-rose-50');
+                    iconEl.innerHTML = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-500"></i>`;
+                }
+            });
+
+            lucide.createIcons();
+            scores.task2 = correctCount;
+            document.getElementById('score-task-2').textContent = `Score: ${correctCount} / 7`;
+
+            const feedback = document.getElementById('feedback-task-2');
+            if (correctCount === 7) {
+                feedback.textContent = 'Well done! All historical dates are matched correctly.';
+                feedback.className = 'text-sm font-semibold text-emerald-700 ml-auto';
+            } else {
+                feedback.textContent = `You matched ${correctCount} out of 7 correctly (including the example).`;
+                feedback.className = 'text-sm font-medium text-amber-700 ml-auto';
+            }
+            updateGlobalProgress();
+        }
+
+        function resetTask2() {
+            scores.task2 = 0;
+            document.getElementById('score-task-2').textContent = 'Score: 0 / 7';
+            document.getElementById('feedback-task-2').textContent = '';
+            initTask2();
+            updateGlobalProgress();
+        }
+
+        // ==================== TASK 3 LOGIC (QUIZ) ====================
+
+        function initTask3() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'bg-stone-50/70 border border-stone-200 rounded-xl p-4 sm:p-5 flex flex-col justify-between transition';
+                card.id = `quiz-card-${q.num}`;
+
+                const optionsHtml = q.options.map(opt => `
+                    <label id="label-q${q.num}-${opt.key}" class="flex items-start gap-2.5 p-2.5 rounded-lg border border-transparent hover:bg-white cursor-pointer transition">
+                        <input type="radio" name="q${q.num}" value="${opt.key}" class="mt-1 accent-red-800 focus:ring-red-800">
+                        <span class="text-sm text-slate-700 leading-snug">
+                            <strong class="text-slate-900 mr-1">${opt.key})</strong> ${opt.text}
+                        </span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base mb-3">
+                            <span class="text-red-800 mr-1">${q.num}.</span> ${q.question}
+                        </p>
+                        <div class="space-y-1">
+                            ${optionsHtml}
+                        </div>
+                    </div>
+                    <div id="exp-q${q.num}" class="hidden mt-3 pt-2.5 border-t border-stone-200 text-xs text-slate-600 leading-relaxed"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkTask3() {
+            let correctCount = 0;
+
+            quizQuestions.forEach(q => {
+                const selected = document.querySelector(`input[name="q${q.num}"]:checked`);
+                const card = document.getElementById(`quiz-card-${q.num}`);
+                const expEl = document.getElementById(`exp-q${q.num}`);
+
+                q.options.forEach(opt => {
+                    const lbl = document.getElementById(`label-q${q.num}-${opt.key}`);
+                    lbl.classList.remove('bg-emerald-100/80', 'border-emerald-400', 'bg-rose-100/80', 'border-rose-400');
+                });
+
+                expEl.classList.remove('hidden');
+
+                if (selected && selected.value === q.correct) {
+                    correctCount++;
+                    card.classList.remove('border-stone-200', 'border-rose-300');
+                    card.classList.add('border-emerald-400', 'bg-emerald-50/30');
+                    const correctLbl = document.getElementById(`label-q${q.num}-${q.correct}`);
+                    correctLbl.classList.add('bg-emerald-100/80', 'border-emerald-400');
+                    expEl.innerHTML = `<span class="text-emerald-700 font-semibold">✓ Correct!</span> ${q.explanation}`;
+                } else {
+                    card.classList.remove('border-stone-200', 'border-emerald-400');
+                    card.classList.add('border-rose-300', 'bg-rose-50/30');
+                    if (selected) {
+                        const wrongLbl = document.getElementById(`label-q${q.num}-${selected.value}`);
+                        wrongLbl.classList.add('bg-rose-100/80', 'border-rose-400');
+                    }
+                    const correctLbl = document.getElementById(`label-q${q.num}-${q.correct}`);
+                    correctLbl.classList.add('bg-emerald-100/80', 'border-emerald-400');
+                    expEl.innerHTML = `<span class="text-rose-700 font-semibold">✗ Correct answer: ${q.correct}.</span> ${q.explanation}`;
+                }
+            });
+
+            scores.task3 = correctCount;
+            document.getElementById('score-task-3').textContent = `Score: ${correctCount} / 9`;
+
+            const feedback = document.getElementById('feedback-task-3');
+            if (correctCount === 9) {
+                feedback.textContent = 'Perfect score! 9 out of 9 correct answers.';
+                feedback.className = 'text-sm font-semibold text-emerald-700 ml-auto';
+            } else {
+                feedback.textContent = `Your score: ${correctCount} / 9. Review the explanations below each question.`;
+                feedback.className = 'text-sm font-medium text-amber-700 ml-auto';
+            }
+            updateGlobalProgress();
+        }
+
+        function resetTask3() {
+            scores.task3 = 0;
+            document.getElementById('score-task-3').textContent = 'Score: 0 / 9';
+            document.getElementById('feedback-task-3').textContent = '';
+            initTask3();
+            updateGlobalProgress();
+        }
+
+        // ==================== TASK 4 LOGIC (ACCENTS) ====================
+
+        function initTask4() {
+            const bankEl = document.getElementById('accents-bank');
+            bankEl.innerHTML = accentOptions.map(acc => `
+                <span class="text-xs font-medium bg-white border border-stone-200 text-slate-700 px-2.5 py-1 rounded-lg shadow-2xs">
+                    ${acc}
+                </span>
+            `).join('');
+
+            const container = document.getElementById('accents-container');
+            container.innerHTML = '';
+
+            const optionsHtml = accentOptions.map(acc => `<option value="${acc}">${acc}</option>`).join('');
+
+            speakersData.forEach(sp => {
+                const card = document.createElement('div');
+                card.className = 'border border-stone-200 rounded-xl p-4 bg-stone-50/50 flex flex-col justify-between gap-3 transition';
+                card.id = `speaker-card-${sp.id}`;
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="text-xs font-bold uppercase tracking-wider text-red-800 bg-red-50 px-2.5 py-0.5 rounded-md">
+                                Speaker ${sp.id}
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="toggleClue(${sp.id})" class="text-xs font-medium text-amber-900 hover:bg-amber-100 bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg flex items-center gap-1 transition" title="Toggle linguistic clues">
+                                    <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-600"></i>
+                                    <span id="clue-btn-text-${sp.id}">Show Clues</span>
+                                </button>
+                                <button type="button" onclick="speakPhrase(${sp.id})" class="text-xs font-medium text-slate-700 hover:text-red-800 bg-white border border-stone-200 px-2.5 py-1 rounded-lg flex items-center gap-1.5 shadow-2xs transition" title="Listen via Text-to-Speech">
+                                    <i data-lucide="volume-2" class="w-3.5 h-3.5 text-red-700"></i>
+                                    Listen (TTS)
+                                </button>
+                            </div>
+                        </div>
+                        <p class="font-serif-academic italic text-sm text-slate-800 mb-2">
+                            ${sp.quote}
+                        </p>
+                        <div id="clue-box-${sp.id}" class="hidden text-xs text-slate-600 bg-white p-2.5 rounded-lg border border-amber-200/80 mt-2">
+                            <strong class="text-amber-800">Linguistic Clues:</strong> ${sp.clue}
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 pt-1">
+                        <select id="select-accent-${sp.id}" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-red-800 transition">
+                            <option value="">-- Identify the accent --</option>
+                            ${optionsHtml}
+                        </select>
+                        <span id="icon-accent-${sp.id}" class="w-5 h-5 flex-shrink-0"></span>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            lucide.createIcons();
+        }
+
+        function toggleClue(speakerId) {
+            const box = document.getElementById(`clue-box-${speakerId}`);
+            const btnText = document.getElementById(`clue-btn-text-${speakerId}`);
+            if (box.classList.contains('hidden')) {
+                box.classList.remove('hidden');
+                btnText.textContent = 'Hide Clues';
+            } else {
+                box.classList.add('hidden');
+                btnText.textContent = 'Show Clues';
+            }
+        }
+
+        function speakPhrase(speakerId) {
+            const speaker = speakersData.find(s => s.id === speakerId);
+            if (!speaker) return;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const cleanText = speaker.quote.replace(/^"|"$/g, '');
+                const utterance = new SpeechSynthesisUtterance(cleanText);
+                const voices = window.speechSynthesis.getVoices();
+                const preferredVoice = voices.find(v => v.lang === speaker.lang) || voices.find(v => v.lang.startsWith('en-GB')) || voices.find(v => v.lang.startsWith('en'));
+                if (preferredVoice) {
+                    utterance.voice = preferredVoice;
+                }
+                utterance.lang = speaker.lang || 'en-GB';
+                utterance.rate = 0.92;
+                window.speechSynthesis.speak(utterance);
+            } else {
+                showToast('Text-to-Speech is not supported in your browser.');
+            }
+        }
+
+        function checkTask4() {
+            let correctCount = 0;
+
+            speakersData.forEach(sp => {
+                const selectEl = document.getElementById(`select-accent-${sp.id}`);
+                const iconEl = document.getElementById(`icon-accent-${sp.id}`);
+                const cardEl = document.getElementById(`speaker-card-${sp.id}`);
+                const val = selectEl.value;
+
+                if (val === sp.correctAccent) {
+                    correctCount++;
+                    cardEl.classList.remove('border-stone-200', 'border-rose-300');
+                    cardEl.classList.add('border-emerald-400', 'bg-emerald-50/30');
+                    selectEl.classList.remove('border-stone-300', 'border-rose-400');
+                    selectEl.classList.add('border-emerald-500');
+                    iconEl.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>`;
+                } else {
+                    cardEl.classList.remove('border-stone-200', 'border-emerald-400');
+                    cardEl.classList.add('border-rose-300', 'bg-rose-50/30');
+                    selectEl.classList.remove('border-stone-300', 'border-emerald-500');
+                    selectEl.classList.add('border-rose-400');
+                    iconEl.innerHTML = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-500"></i>`;
+                }
+            });
+
+            lucide.createIcons();
+            scores.task4 = correctCount;
+            document.getElementById('score-task-4').textContent = `Score: ${correctCount} / 8`;
+
+            const feedback = document.getElementById('feedback-task-4');
+            if (correctCount === 8) {
+                feedback.textContent = 'Bravo! You correctly identified all 8 accents!';
+                feedback.className = 'text-sm font-semibold text-emerald-700 ml-auto';
+            } else {
+                feedback.textContent = `You identified ${correctCount} out of 8 accents. Try toggling "Show Clues" for hints!`;
+                feedback.className = 'text-sm font-medium text-amber-700 ml-auto';
+            }
+            updateGlobalProgress();
+        }
+
+        function resetTask4() {
+            scores.task4 = 0;
+            document.getElementById('score-task-4').textContent = 'Score: 0 / 8';
+            document.getElementById('feedback-task-4').textContent = '';
+            initTask4();
+            updateGlobalProgress();
+        }
+
+        // ==================== TASK 5 LOGIC (CLIPBOARD) ====================
+
+        function copyDiscussionNotes() {
+            const q1 = document.getElementById('q5-1').value.trim() || '(no response)';
+            const q2 = document.getElementById('q5-2').value.trim() || '(no response)';
+            const q3 = document.getElementById('q5-3').value.trim() || '(no response)';
+
+            const formattedText = `Culture Corner 1: The History of English — Pair Discussion Notes\n\n` +
+                `1. How has your language changed in the last few years?\n${q1}\n\n` +
+                `2. What differences are there between the dialects of different cities and regions?\n${q2}\n\n` +
+                `3. How do you think your language will change in the future?\n${q3}`;
+
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = formattedText;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+
+            try {
+                document.execCommand('copy');
+                showToast('Discussion notes copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy notes to clipboard.');
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        // Global Reset
+        function resetAllTasks() {
+            resetTask1();
+            resetTask2();
+            resetTask3();
+            resetTask4();
+            document.getElementById('q5-1').value = '';
+            document.getElementById('q5-2').value = '';
+            document.getElementById('q5-3').value = '';
+            showToast('All tasks have been reset.');
+        }
+    </script>
+</body>
+</html>
